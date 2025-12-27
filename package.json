@@ -1,0 +1,108 @@
+{
+  "name": "ledonova",
+  "version": "7.0.0",
+  "description": "LEDONOVA - A civilization-grade cognition engine with democratic self-governance",
+  "main": "system-bootstrap.js",
+  "type": "module",
+  "scripts": {
+    "start": "node system-bootstrap.js",
+    "start:dev": "NODE_ENV=development node system-bootstrap.js",
+    "start:sandbox": "NODE_ENV=sandbox node system-bootstrap.js",
+    "test": "jest --detectOpenHandles",
+    "test:integration": "jest --testPathPattern=integration-tests",
+    "test:performance": "jest --testPathPattern=performance-tests",
+    "test:validation": "jest --testPathPattern=validation-suite",
+    "seed:population": "node population-seeder.js",
+    "migrate:database": "node database-schema.js",
+    "health-check": "node -e \"const B = require('./system-bootstrap'); new B().bootstrap().then(r => console.log(r)).catch(e => console.error(e))\"",
+    "shutdown": "node -e \"const B = require('./system-bootstrap'); new B().shutdown()\"",
+    "lint": "eslint . --ext .js",
+    "format": "prettier --write '**/*.js'",
+    "docs": "jsdoc -c jsdoc.json",
+    "analyze": "node -e \"const Analytics = require('./civilization-analytics'); const a = new Analytics(null, null); console.log(a.getAnalytics())\"",
+    "status": "curl https://api.ledonova.io/v1/civilization/stats",
+    "export-data": "node scripts/export-data.js",
+    "import-data": "node scripts/import-data.js"
+  },
+  "keywords": [
+    "civilization",
+    "cognition",
+    "gamification",
+    "governance",
+    "blockchain",
+    "adaptive",
+    "machine-learning",
+    "microservices",
+    "multiplayer",
+    "community"
+  ],
+  "author": "LEDONOVA Development Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.5.4",
+    "mongodb": "^5.7.0",
+    "mongoose": "^7.5.0",
+    "redis": "^4.6.7",
+    "jsonwebtoken": "^9.0.2",
+    "bcryptjs": "^2.4.3",
+    "crypto": "^1.0.1",
+    "dotenv": "^16.3.1",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "express-rate-limit": "^7.0.0",
+    "joi": "^17.11.0",
+    "winston": "^3.11.0",
+    "axios": "^1.6.0",
+    "node-cron": "^3.0.2",
+    "uuid": "^9.0.1",
+    "lodash": "^4.17.21",
+    "date-fns": "^2.30.0",
+    "ml-js": "^1.2.0",
+    "tensorflow.js": "^4.11.0",
+    "pino": "^8.16.2",
+    "sharp": "^0.32.6"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^6.3.3",
+    "eslint": "^8.51.0",
+    "prettier": "^3.0.3",
+    "jsdoc": "^4.0.2",
+    "@types/node": "^20.10.0",
+    "nodemon": "^3.0.1"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "coverageDirectory": "./coverage",
+    "collectCoverageFrom": [
+      "**/*.js",
+      "!node_modules/**",
+      "!coverage/**"
+    ],
+    "testMatch": [
+      "**/*.test.js",
+      "**/*-tests.js"
+    ],
+    "setupFilesAfterEnv": [
+      "<rootDir>/test-setup.js"
+    ]
+  },
+  "engines": {
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ledonova/civilization-engine"
+  },
+  "bugs": {
+    "url": "https://github.com/ledonova/civilization-engine/issues"
+  },
+  "homepage": "https://ledonova.io",
+  "documentation": "https://docs.ledonova.io",
+  "api": "https://api.ledonova.io/v1",
+  "sandbox": "https://sandbox.ledonova.io/v1"
+}
