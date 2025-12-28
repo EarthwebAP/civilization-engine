@@ -293,10 +293,5 @@ console.log(GLYPHS_COMPLETE_600[0]);
 console.log(GLYPHS_COMPLETE_600[299]);
 console.log(GLYPHS_COMPLETE_600[599]);
 
-// Export
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { GLYPH_GENERATOR, GLYPHS_COMPLETE_600 };
-}
-
-window.GLYPH_GENERATOR = GLYPH_GENERATOR;
-window.GLYPHS_COMPLETE_600 = GLYPHS_COMPLETE_600;
+// Export as ES Module
+export { GLYPH_GENERATOR, GLYPHS_COMPLETE_600 };

@@ -756,17 +756,16 @@ Welcome to a civilization-grade cognition engine.
 }
 
 // Export for use
-module.exports = LEDONOVABootstrap;
+export default LEDONOVABootstrap;
 
 // Standalone execution
-if (require.main === module) {
-  const bootstrap = new LEDONOVABootstrap({
-    environment: 'production',
-    verboseLogging: true
-  });
+const bootstrap = new LEDONOVABootstrap({
+  environment: 'production',
+  verboseLogging: true
+});
 
-  bootstrap.bootstrap()
-    .then(() => {
+bootstrap.bootstrap()
+  .then(() => {
       console.log('\n📋 System recommendations:');
       const recommendations = bootstrap.getRecommendations();
       console.log(JSON.stringify(recommendations, null, 2));
@@ -784,4 +783,3 @@ if (require.main === module) {
     const result = await bootstrap.shutdown();
     process.exit(0);
   });
-}

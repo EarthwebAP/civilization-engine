@@ -304,11 +304,5 @@ const GLYPH_SYSTEM = (() => {
   };
 })();
 
-// Export
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { GLYPH_SYSTEM };
-}
-
-if (typeof window !== 'undefined') {
-  window.GLYPH_SYSTEM = GLYPH_SYSTEM;
-}
+// Export as ES Module
+export { GLYPH_SYSTEM };

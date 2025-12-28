@@ -1,11 +1,12 @@
 // glyph-os-prime.js - One-Command Interactive Interface
 
-const os = require('os');
-const fs = require('fs');
-const path = require('path');
-const crypto = require('crypto');
-const https = require('https');
-const readline = require('readline');
+import os from 'os';
+import fs from 'fs';
+import path from 'path';
+import crypto from 'crypto';
+import https from 'https';
+import readline from 'readline';
+import { fileURLToPath } from 'url';
 
 class GlyphOSPrime {
     constructor() {
@@ -476,8 +477,12 @@ async function main() {
     await prime.start();
 }
 
-if (require.main === module) {
+// Check if this module is the main entry point (ESM pattern)
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+if (process.argv[1] === __filename) {
     main().catch(console.error);
 }
 
-module.exports = GlyphOSPrime;
+export default GlyphOSPrime;

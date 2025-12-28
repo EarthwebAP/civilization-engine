@@ -566,11 +566,5 @@ const GOVERNANCE_UI = (() => {
   };
 })();
 
-// Export
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { GOVERNANCE_UI };
-}
-
-if (typeof window !== 'undefined') {
-  window.GOVERNANCE_UI = GOVERNANCE_UI;
-}
+// Export as ES Module
+export { GOVERNANCE_UI };

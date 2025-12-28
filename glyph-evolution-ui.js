@@ -475,11 +475,5 @@ const EVOLUTION_UI = (() => {
   };
 })();
 
-// Export
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { EVOLUTION_UI };
-}
-
-if (typeof window !== 'undefined') {
-  window.EVOLUTION_UI = EVOLUTION_UI;
-}
+// Export as ES Module
+export { EVOLUTION_UI };

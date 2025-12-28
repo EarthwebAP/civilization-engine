@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "env": {
+    "NODE_ENV": "production"
+  },
+  "builds": [
+    {
+      "src": "system-bootstrap.js",
+      "use": "@vercel/node",
+      "config": {
+        "nodeVersion": "18.x",
+        "includeFiles": "**/*.js"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "system-bootstrap.js"
+    }
+  ],
+  "functions": {
+    "system-bootstrap.js": {
+      "maxDuration": 60
+    }
+  },
+  "env": {
+    "NODE_ENV": {
+      "default": "production"
+    },
+    "DATABASE_URI": {
+      "default": "mongodb://localhost:27017/ledonova"
+    },
+    "REDIS_URI": {
+      "default": "redis://localhost:6379"
+    }
+  }
+}

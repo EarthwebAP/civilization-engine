@@ -1,0 +1,64 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+.env.production
+
+# OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build outputs
+dist/
+build/
+coverage/
+.next/
+
+# Testing
+.jest-cache/
+__pycache__/
+
+# Vercel specific
+.vercel/
+.vercel_build_output/
+
+# Development
+.nodemon.json
+temp/
+tmp/
+
+# Cache
+.cache/
+.npm/
+
+# IDE
+*.swp
+*.swo
+*~
+.vim/
+
+# Sensitive files
+*.pem
+*.key
+private/
+secrets/
+
+# Generated files
+glyph-os-prime/
+glyph-upload/
+bundles/
+PREVIEW*.html

@@ -549,4 +549,4 @@ class GlyphActivationSystem {
   }
 }
 
-module.exports = GlyphActivationSystem;
+export default GlyphActivationSystem;

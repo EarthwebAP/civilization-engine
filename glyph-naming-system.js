@@ -233,10 +233,5 @@ const GLYPHS_600 = GLYPH_NAMING.generateAll600();
 console.log(`[Glyph Naming] Generated ${GLYPHS_600.length} glyphs`);
 console.log(`[Glyph Naming] Sample glyphs:`, GLYPHS_600.slice(0, 5));
 
-// Export
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { GLYPH_NAMING, GLYPHS_600 };
-}
-
-window.GLYPH_NAMING = GLYPH_NAMING;
-window.GLYPHS_600 = GLYPHS_600;
+// Export as ES Module
+export { GLYPH_NAMING, GLYPHS_600 };
